@@ -6,6 +6,7 @@ Studio **tidak mengubah kode Scratch**. Studio hanya:
 - memuat bundle standalone resmi (versi dikunci di [`scratch.lock.json`](scratch.lock.json), integritas sha512 diverifikasi saat build),
 - memasang editor lewat API resmi `createStandaloneRoot` dengan bahasa Indonesia,
 - menambahkan jembatan `postMessage` ([`src/bridge.js`](src/bridge.js)) untuk memuat dan menyimpan proyek dari halaman induk Ajarka,
+- menyamakan teks blok tertentu dengan materi Ajarka saat berjalan, lewat `blockText` di [`src/config.js`](src/config.js) (saat ini hanya "jika ..." menjadi "jika ... maka"),
 - mematikan ekstensi kamera dan ekstensi yang mengirim data ke server luar ([`src/config.js`](src/config.js)).
 
 ## Arsitektur singkat
@@ -31,6 +32,7 @@ Pesan hanya diterima dari origin di `parentOrigins` (`src/config.js`), yang bole
 node scripts/build.mjs        # unduh + verifikasi @scratch/scratch-gui, susun build/
 node test/serve.mjs           # Studio :4101, induk tiruan :4102/induk.html
 node test/f0-spike.mjs        # uji otomatis (Playwright)
+node test/label-blok.mjs      # teks blok di palet + skrip sama dengan materi
 ```
 
 Variabel build opsional: `STUDIO_OUT` (folder hasil), `STUDIO_PARENT_ORIGINS` (origin induk dipisah koma, menimpa `parentOrigins`), `STUDIO_PRECOMPRESS=1` (salinan `.br` + `.gz` untuk nginx). Build membuang peta sumber dan model MediaPipe (hanya dipakai ekstensi kamera yang diblokir).

@@ -11,6 +11,12 @@ window.STUDIO_CONFIG = {
     'edu', 'tech', 'play', 'hiburan', 'fun', 'game', 'games', 'video', 'cerita', 'akun', 'auth', 'login', 'sso', 'pay', 'bayar', 'shop', 'toko', 'blog', 'berita', 'media', 'help', 'bantuan', 'docs', 'status', 'kamus', 'belajar', 'junior', 'live', 'ruang', 'grup', 'group', 'corp', 'karir', 'careers'],
   /** Ekstensi yang dimatikan: kamera (privasi anak) dan yang mengirim data ke server luar. */
   blockedExtensions: ['videoSensing', 'faceSensing', 'text2speech', 'translate', 'microbit', 'ev3', 'wedo2', 'boost', 'gdxfor'],
+  /**
+   * Teks blok yang disamakan dengan materi Ajarka: { KUNCI_SCRATCH: { 'terjemahan resmi': 'teks Ajarka' } }.
+   * Hanya mengganti bila terjemahan resminya sama persis, jadi terjemahan baru dari Scratch tidak tertimpa diam-diam
+   * (test/label-blok.mjs gagal bila itu terjadi). CONTROL_IF dipakai blok 'jika' dan 'jika ... jika tidak'.
+   */
+  blockText: { CONTROL_IF: { 'jika %1': 'jika %1 maka' } },
   /** Item menu bar Scratch yang disembunyikan (teks berbahasa Indonesia + Inggris). Simpan ditangani Ajarka. */
   hiddenMenus: ['Berkas', 'File', 'Tutorial', 'Tutorials', 'Debug', 'Pengaturan', 'Settings'],
 }

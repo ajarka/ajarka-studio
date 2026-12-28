@@ -55,6 +55,29 @@
     window.parent.postMessage(pesan, induk || '*', transfer || [])
   }
 
+  // ---------- teks blok yang disamakan dengan materi ----------
+  // Bundle Scratch menaruh tabel teks blok di window.Blockly.Msg.Msg dan mengisinya ulang tiap ganti bahasa. Kode Scratch
+  // tidak diubah: hanya nilai yang ditulis ke kunci tertentu yang diganti. Tabel tidak ada = label resmi tetap dipakai.
+  function pasangTeksBlok() {
+    var tabel = window.Blockly && window.Blockly.Msg && window.Blockly.Msg.Msg
+    if (!tabel) return
+    Object.keys(CFG.blockText || {}).forEach(function (kunci) {
+      var ganti = CFG.blockText[kunci]
+      var nilai
+      function terjemah(teks) {
+        return Object.prototype.hasOwnProperty.call(ganti, teks) ? ganti[teks] : teks
+      }
+      nilai = terjemah(tabel[kunci])
+      Object.defineProperty(tabel, kunci, {
+        configurable: true,
+        enumerable: true,
+        get: function () { return nilai },
+        set: function (teks) { nilai = terjemah(teks) },
+      })
+    })
+  }
+  pasangTeksBlok()
+
   // ---------- pasang editor ----------
   var app = document.getElementById('app')
   GUI.setAppElement(app)
